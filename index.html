@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인턴 공고 탐색</title>
+<meta name="description" content="등록된 인턴 공고의 기관명, 제목, 주요 업무와 본문 요약을 검색합니다.">
+<style>
+:root{font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;color:#142439;background:#f3f6f8;color-scheme:light;line-height:1.55}
+*{box-sizing:border-box} body{margin:0} header{background:#123045;color:#fff;padding:3rem 1rem 2rem} main,.wrap{max-width:760px;margin:auto} main{padding:1.15rem 1rem 3rem} h1,h2,p{margin:0} h1{font-size:clamp(1.85rem,5vw,2.65rem);letter-spacing:-.055em} h2{font-size:1.15rem;letter-spacing:-.026em} header p{color:#dfedf3;margin:.4rem 0 1.15rem}
+form{display:flex;gap:.5rem} input,button{font:inherit;border-radius:.5rem;padding:.65rem .8rem;min-height:44px} input{flex:1;min-width:0;border:1px solid #d1dbe3;color:#142439}
+button{border:1px solid transparent;background:#145947;color:white;cursor:pointer;font-weight:700}form button{background:#cef3d9;color:#174236}a{color:#164a72;text-underline-offset:.17em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e6a525;outline-offset:3px}
+.meta{display:flex;justify-content:space-between;gap:.65rem;flex-wrap:wrap;align-items:center;font-size:.91rem;margin-bottom:.65rem}.badge{color:#184938;background:#dcefdf;padding:.2rem .55rem;border-radius:.25rem;font-weight:700}
+.help,#status{color:#465d71;font-size:.92rem;margin:.25rem 0 .65rem}#feedback:not(:empty){margin:.7rem 0;color:#923031}article{background:white;border:1px solid #d5e0e8;border-radius:.65rem;margin:.6rem 0;padding:1rem 1.1rem}.company{font-size:.9rem;color:#425b70;font-weight:700}.summary{color:#344d62;margin:.45rem 0 .7rem}.evidence{background:#f2f7f6;border-left:3px solid #578879;padding:.6rem .75rem;margin:0 0 .7rem;color:#294454;font-size:.9rem}.evidence p+p{margin-top:.35rem}.bottom{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.9rem}.match{display:inline-block;font-size:.82rem;background:#e8f1f5;color:#214c61;border-radius:.25rem;padding:.1rem .45rem;margin:.35rem 0 0}mark{background:#d7efdf;color:inherit;padding:0 .05em}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}dialog{width:min(88vw,540px);border:1px solid #c5d5df;border-radius:.6rem;color:#142439;padding:1.25rem}dialog h2{margin:.5rem 0}dialog::backdrop{background:#132d46a8}dialog button{margin-top:.9rem}
+</style></head><body>
+<header><div class="wrap"><h1>인턴 공고 탐색</h1><p>기관명, 공고 제목, 주요 업무와 등록된 본문 요약에서 관심 키워드를 검색하세요.</p>
+<form id="search" role="search"><label for="keyword" class="visually-hidden">검색 키워드</label><input id="keyword" placeholder="예: ESG, Python, 의안분석" autocomplete="off"><button type="submit">검색</button></form></div></header>
+<main><div class="meta"><span class="badge" id="datasetLabel"></span><a href="#sample" id="switchDataset"></a></div>
+<p class="help" id="help"></p><p id="feedback" role="alert"></p><p id="status" aria-live="polite"></p>
+<button id="showAll" hidden>전체 등록 공고 보기</button><button id="retry" hidden>다시 시도</button><div id="postings"></div></main>
+<dialog id="example" aria-labelledby="detailTitle"><span class="badge">실습용 가상 공고</span><h2 id="detailTitle"></h2><p id="detailCompany" class="company"></p><p id="detailDuties" class="summary"></p><p id="detailDeadline"></p><form method="dialog"><button>닫기</button></form></dialog>
+<script id="postingsData" type="application/json">{"actual":[["한국ESG기준원","책임투자팀 인턴 공개 채용","기업 공시와 기초자료를 조사하고 주주총회 의안분석을 지원합니다.","2026-12-15 13:00","https://recruit.incruit.com/cgs/job/2611190005",[["지원 자격","학사학위 보유자 또는 재학생·수료생·휴학생 대상이다. 입사일부터 전일 근무가 가능해야 한다."],["우대사항","상경계열 전공과 재무·회계 지식, 엑셀 또는 구글 스프레드시트 활용 역량을 우대한다."],["근무 조건","2027년 1월 18일부터 3월 19일까지 근무한다. 주 5일, 40시간이며 근무 시간은 09:00~18:00이다."],["지원 서류","채용 페이지로 온라인 지원하며, 추가 서류로 학사 성적증명서를 제출한다."]]],["헤스캐피탈파트너스","동계방학 대학생 인턴 채용","산업·기업 리서치, 재무자료와 데이터 정리, 펀드 운용 지원을 맡습니다.","2026-12-11 18:00","https://mba.yonsei.ac.kr/ysb/campus-life/recruitment.do?articleNo=55464&attachNo=18248&mode=download",[["담당 업무","PEF 운용을 보조하며 시장과 산업을 조사한다. 재무제표와 사업보고서(DART)를 비교하고 차트와 내부 보고서 초안을 작성한다."],["지원 자격","4년제 대학 재학생과 휴학생이 지원할 수 있다. 근무 기간 동안 주 5일 전일 근무가 가능하고 Excel과 PowerPoint를 다룰 수 있어야 한다."],["우대사항","경영·경제·회계·통계 전공이나 산업 분석 경험, Python 또는 SQL 활용 경험을 우대한다."],["근무 조건","2027년 1월 4일부터 2월 26일까지 서울 강남구에서 근무한다. 공고에는 중식 제공이 안내되어 있다."]]],["서스틴베스트","2027년 정기주주총회 시즌 의안분석 인턴 채용","국내 상장기업의 주주총회 분석에 필요한 기초자료와 데이터를 조사하고 검수합니다.","2026-12-21 23:00","https://job.hufs.ac.kr/job/ncEm/job/rcrt/nor/rcrt/view.do?dataSeq=1112342",[["지원 자격","대학 또는 대학원 졸업자와 휴학생이 대상이며, 재학생은 전일 근무 조건을 확인해야 한다. 회계원리에 해당하는 재무회계 지식이 필요하다."],["우대사항","ESG 관련 경력, 학회 활동, 자격증이나 지식을 우대한다. AI를 활용한 자료 조사와 신뢰성 검증 역량도 우대한다."],["근무 조건","2027년 1월 18일부터 3월 31일까지 서울 중구에서 근무한다. 근무기간을 지키면 학점 인정에 필요한 서류 발급이 가능하다."],["지원 서류","기업 지정 양식에 국문 이력서와 자기소개서를 작성한 후 PDF로 제출한다."]]],["헨켈코리아","접착제사업부 PSRA·HSR 인턴","화학물질 규제 검토와 제품 안전 관련 문서 정리, 사무실 안전관리 활동을 지원합니다.","2026-12-22","https://www.henkel.com/careers/find-your-job-apply/2283448-2283448",[["담당 업무","HSR은 위험성 평가와 시설 보안, 위기관리 문서 업무를 지원한다. PS&RA는 화학물질등록평가법과 산업안전보건법에 따른 규제 자료 검토 및 성분확인서(LOC) 관련 업무를 지원한다."],["지원 자격","화학·화학공학·신소재공학·안전보건 등 관련 전공의 3학년 이상 재학생·휴학생과 졸업(예정)자가 대상이다."],["우대사항","기본적인 비즈니스영어 능력과 MS Office 사용 역량을 선호한다."],["근무 조건","2027년 2월 22일부터 8월 31일까지 서울 마포에서 근무하며 국문 이력서와 자기소개서를 제출한다."]]],["헨켈코리아","접착제사업부 R&D 인턴 · 서울","접착제 실험과 성능 평가, 실험 데이터 분석 및 결과 정리를 지원합니다.","2026-12-22","https://www.henkel.com/careers/find-your-job-apply/2283464-2283464",[["담당 업무","자율주행 전장과 소비자전자제품, 반도체 패키징에 쓰이는 접착제의 기술 지원과 시험을 맡는다. 제품 개발 직무는 샘플 준비, 물성 평가 및 공정 개선을 보조한다."],["지원 자격","화학, 응용화학, 화학공학 또는 신소재공학 관련 전공의 3학년 이상 재학생·휴학생과 졸업(예정)자를 모집한다."],["우대사항","기본적인 비즈니스영어와 MS Office 활용 가능자를 선호한다."],["근무 조건","서울 가산디지털단지에서 2027년 2월 22일부터 8월 31일까지 근무한다."]]],["헨켈코리아","접착제사업부 Sales & Marketing 인턴 · 서울","유통 채널 판매 현황과 시장을 조사하고 소셜미디어 콘텐츠 제작과 전시 준비를 지원합니다.","2026-12-22","https://www.henkel.com/careers/find-your-job-apply/2283450-2283450",[["담당 업무","접착제 영업 채널 성과와 고객 정보를 분석하고, 마케팅에서 웨비나와 전시를 준비한다. 직무에 따라 생활화학제품 신고, 라벨 검토, 경쟁사 조사와 신제품 샘플 시험을 보조한다."],["지원 자격","3학년 이상 재학생·휴학생과 졸업(예정)자가 대상이다. 전공 제한은 없다."],["우대사항","화학 산업 관심과 기본 영어, MS Office 활용 역량을 선호한다. 소셜미디어 채널 운영 또는 Adobe Creative Cloud 활용 경험을 우대한다."],["근무 조건","직무에 따라 서울 마포 또는 가산에서 2027년 2월 22일부터 8월 31일까지 근무한다."]]]],"sample":[["그린컨설팅 주식회사","ESG 사업부 채용 인턴 (지속가능경영 보조)","지속가능경영 공시 자료 수집 및 정리, 지속가능경영보고서 작성 보조, 관련 부서 지원","2026-12-31"],["기후환경연구소","탄소중립 연구 지원 인턴 채용","온실가스 배출량 데이터 정리 및 통계 보고서 작성, 사내 탄소중립 로드맵 수립 지원, 관련 자료 조사","2026-12-27"],["대한제조 공정기술본부","생산관리 인턴 모집 (신입 지원자 환영)","생산라인 데이터 입력 및 관리, 공정 개선 아이디어 수집, 현장 지원 업무","2026-12-20"],["에이치마케팅 에이전시","디지털 마케팅 인턴 채용","SNS 콘텐츠 기획 및 제작 보조, 광고 성과 데이터 정리, 고객사 리포트 작성","2026-12-24"],["중소기업지원센터","ESG 경영 컨설팅 지원 인턴","중소기업 대상 ESG 진단 매뉴얼 정리, 현장 컨설팅 동행 지원, 온실가스 관련 교육 자료 검토","2026-12-29"],["홍보콘텐츠 스튜디오","영상 제작 어시스턴트 인턴","영상 촬영 현장 지원, 편집 자료 정리, 게시 콘텐츠 일정 관리","2026-12-18"]]}</script>
+<script>
+const byId = id => document.getElementById(id);
+const options = new URLSearchParams(location.search);
+const node = (tag, css, value) => {
+  const el = document.createElement(tag);
+  if (css) el.className = css;
+  if (value) el.textContent = value;
+  return el;
+};
+const fold = text => text.toLocaleLowerCase('ko-KR');
+const hasTerm = (text, term) => fold(text).includes(fold(term));
+const findBodyMatches = (sections, term) =>
+  term && sections ? sections.filter(([, body]) => hasTerm(body, term)) : [];
+const matching = (rows, term) => rows.filter(([company, title, duties, , , sections]) =>
+  [company, title, duties].some(text => hasTerm(text, term)) || findBodyMatches(sections, term).length > 0);
+const deadlineText = value => {
+  const [date, time] = value.split(' ');
+  const [year, month, day] = date.split('-');
+  return '지원 마감: ' + year + '년 ' + Number(month) + '월 ' + Number(day) + '일' + (time ? ' ' + time + ' KST' : '');
+};
+const emphasize = (target, value, term) => {
+  if (!term) { target.textContent = value; return; }
+  let start = 0;
+  const normalized = fold(value);
+  const needle = fold(term);
+  for (let index = normalized.indexOf(needle, start); index !== -1; index = normalized.indexOf(needle, start)) {
+    target.append(value.slice(start, index), node('mark', '', value.slice(index, index + term.length)));
+    start = index + term.length;
+  }
+  target.append(value.slice(start));
+};
+let shouldFail = options.get('test') === 'load-error';
+let ready = false;
+let rows = [];
+let isSample = false;
+const feedback = byId('feedback'), status = byId('status'), postings = byId('postings');
+function viewExample([company,title,duties,deadline]) {
+  byId('detailTitle').textContent = title;
+  byId('detailCompany').textContent = company;
+  byId('detailDuties').textContent = duties;
+  byId('detailDeadline').textContent = deadlineText(deadline);
+  byId('example').showModal();
+}
+function render(query = '') {
+  postings.replaceChildren();
+  const results = matching(rows, query);
+  byId('showAll').hidden = results.length > 0;
+  status.textContent = !results.length ? '검색 결과 0건. 등록된 공고 중 일치하는 공고가 없습니다. 다른 키워드로 검색해 보세요.'
+    : query ? '‘' + query + '’ 검색 결과 ' + results.length + '건' : '등록 공고 ' + results.length + '건';
+  for (const row of results) {
+    const [company,title,duties,deadline,url,sections] = row;
+    const bodyHits = findBodyMatches(sections, query);
+    const card = node('article'), heading = node('h2'), summary = node('p','summary'), footer = node('div','bottom');
+    const companyName = node('p','company');
+    emphasize(companyName,company,query);
+    emphasize(heading,title,query);
+    emphasize(summary,duties,query);
+    card.append(companyName,heading);
+    if (query) {
+      const label = hasTerm(title,query) ? '제목 일치'
+        : hasTerm(duties,query) ? '주요 업무 일치'
+        : hasTerm(company,query) ? '기관명 일치' : '본문 일치';
+      card.append(node('span','match',label));
+    }
+    footer.append(node('span','',deadlineText(deadline)));
+    if (url) {
+      const link = node('a','','원문 보기');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      footer.append(link);
+    } else {
+      const detail = node('button','','예시 상세 보기');
+      detail.type = 'button';
+      detail.onclick = () => viewExample(row);
+      footer.append(detail);
+    }
+    card.append(summary);
+    if (bodyHits.length) {
+      const evidence = node('div','evidence');
+      for (const [section, text] of bodyHits) {
+        const excerpt = node('p');
+        const matched = node('span');
+        emphasize(matched,text,query);
+        excerpt.append(node('strong','','본문 요약 · ' + section + '  '),matched);
+        evidence.append(excerpt);
+      }
+      card.append(evidence);
+    }
+    card.append(footer);
+    postings.append(card);
+  }
+}
+function load() {
+  isSample = location.hash === '#sample' || (location.hash !== '#real' && options.get('dataset') === 'sample');
+  byId('datasetLabel').textContent = isSample ? '실습용 가상 공고' : '실제 공고 · 2026.12.09 확인';
+  byId('switchDataset').href = isSample ? '#real' : '#sample';
+  byId('switchDataset').textContent = isSample ? '실제 공고 보기' : '실습용 가상 공고 보기';
+  byId('help').textContent = isSample ? '이 목록은 기능 검증에 사용한 가상 공고입니다.' : '본문 검색은 등록한 담당 업무·지원 자격·우대사항 등의 원문 기반 요약에서 찾습니다. 접수 상태와 세부 조건은 원문에서 확인하세요.';
+  postings.replaceChildren(); feedback.textContent=''; status.textContent='';
+  byId('showAll').hidden=true; byId('retry').hidden=true;
+  ready = false;
+  try {
+    if (shouldFail) {
+      shouldFail = false;
+      throw new Error('Simulated data load failure');
+    }
+    const stored = JSON.parse(byId('postingsData').textContent);
+    rows = isSample ? stored.sample : stored.actual;
+    if (!Array.isArray(rows)) {
+      throw new TypeError('Invalid posting list');
+    }
+    render();
+    ready = true;
+  } catch {
+    postings.replaceChildren();
+    status.textContent = '';
+    feedback.textContent='공고를 불러오지 못했습니다. 다시 시도해 주세요.';
+    byId('retry').hidden=false;
+  }
+}
+byId('search').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!ready) return;
+  const term = byId('keyword').value.trim();
+  if (!term) { feedback.textContent='검색어를 입력해 주세요.'; return; }
+  feedback.textContent='';
+  render(term);
+});
+byId('retry').addEventListener('click',load);
+byId('showAll').addEventListener('click',()=>{ byId('keyword').value=''; feedback.textContent=''; render(); byId('keyword').focus(); });
+addEventListener('hashchange',()=>{ byId('keyword').value=''; load(); });
+load();
+</script></body></html>
